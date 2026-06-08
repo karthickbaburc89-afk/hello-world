@@ -1,6 +1,7 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
+// Note: live page has password/company/address1/address2 fields, not phone/comment as originally specced
 interface InputFormData {
     name:     string;
     email:    string;
@@ -33,15 +34,13 @@ export class InputFormPage extends BasePage {
 
     async getValidationError(): Promise<string> {
         // The form uses HTML5 native validation (required attributes, no novalidate).
-        // When an empty submit fires, the browser blocks the submit event and marks
-        // inputs as :invalid. Read the validationMessage from the first invalid input.
-        const validationMessage = await this.page.evaluate(() => {
-            const firstInvalid = document.querySelector(
-                '#seleniumform input:invalid'
-            ) as HTMLInputElement | null;
-            return firstInvalid ? firstInvalid.validationMessage : '';
+        // When an empty submit fires, the browser marks inputs as :invalid synchronously.
+        // Wait for the :invalid state to be attached before reading validationMessage.
+        await this.page.locator('#seleniumform input:invalid').waitFor({ state: 'attached', timeout: 5_000 });
+        return this.page.evaluate(() => {
+            const el = document.querySelector('#seleniumform input:invalid') as HTMLInputElement | null;
+            return el ? el.validationMessage : '';
         });
-        return validationMessage;
     }
 
     async fillForm(data: InputFormData): Promise<void> {
