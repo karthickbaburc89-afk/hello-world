@@ -24,6 +24,8 @@ export class SimpleFormPage extends BasePage {
 
     async getDisplayedMessage(): Promise<string> {
         // Locator type 3: CSS id selector
-        return this.page.locator('#message').innerText();
+        const el = this.page.locator('#message');
+        await el.waitFor({ state: 'visible' });
+        return el.innerText();
     }
 }
