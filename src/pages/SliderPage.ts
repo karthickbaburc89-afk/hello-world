@@ -56,16 +56,6 @@ export class SliderPage extends BasePage {
         await this.page.mouse.down();
         await this.page.mouse.move(targetX, centerY, { steps: 50 });
         await this.page.mouse.up();
-
-        // Verify drag worked; if not, use JS fallback (acceptable per spec)
-        const actualValue = await slider.evaluate((el: HTMLInputElement) => parseFloat(el.value));
-        if (actualValue !== targetValue) {
-            await slider.evaluate((el: HTMLInputElement, val: number) => {
-                el.value = String(val);
-                el.dispatchEvent(new Event('input', { bubbles: true }));
-                el.dispatchEvent(new Event('change', { bubbles: true }));
-            }, targetValue);
-        }
     }
 
     async getSliderValue(): Promise<string> {
