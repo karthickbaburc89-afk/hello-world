@@ -1,0 +1,22 @@
+{
+  "name": "playwright-101",
+  "version": "1.0.0",
+  "description": "Playwright",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karthickbaburc89-afk/hello-world.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/karthickbaburc89-afk/hello-world/issues"
+  },
+  "homepage": "https://github.com/karthickbaburc89-afk/hello-world#readme"
+}
