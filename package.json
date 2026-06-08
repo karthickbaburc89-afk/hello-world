@@ -4,10 +4,12 @@
   "description": "Playwright",
   "main": "index.js",
   "devDependencies": {
-    "@playwright/test": "^1.60.0"
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.2"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npx playwright test",
+    "test:report": "npx playwright show-report"
   },
   "repository": {
     "type": "git",
